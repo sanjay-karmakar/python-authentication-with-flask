@@ -1,20 +1,35 @@
 {% extends "base.html" %} {% block content %}
+{% from 'bootstrap5/form.html' import render_field %}
 
 <div class="box">
-  <h1>Login</h1>
-  <!-- TODO: Use Message Flashing to display feedback to the user with a <p> -->
-  <form action="{{ url_for('login') }}" method="post">
-    <input type="text" name="email" placeholder="Email" required="required" />
-    <input
-      type="password"
-      name="password"
-      placeholder="Password"
-      required="required"
-    />
-    <button type="submit" class="btn btn-primary btn-block btn-large">
-      Let me in.
-    </button>
-  </form>
+    <h1>Login</h1>
+
+<!--    {% with messages = get_flashed_messages() %}-->
+<!--    {% if messages %}-->
+<!--        {% for message in messages %}-->
+<!--            <p>{{ message }}</p>-->
+<!--        {% endfor %}-->
+<!--    {% endif %}-->
+<!--    {% endwith %}-->
+
+    <!-- TODO: Use Message Flashing to display feedback to the user with a <p> -->
+    <form action="{{ url_for('login') }}" method="post" onsubmit="showLoader('Logging in...')" novalidate>
+        {{ form.hidden_tag() }}
+
+        {{ form.email }}
+        {% for error in form.email.errors %}
+        <p class="text-danger small mb-2 text-left">{{ error }}</p>
+        {% endfor %}
+
+        {{ form.password }}
+        {% for error in form.password.errors %}
+        <p class="text-danger small mb-2 text-left">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary btn-block btn-large">
+            Let me in
+        </button>
+    </form>
 </div>
 
 {% endblock %}
